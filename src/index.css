@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/*
+ * Role themes. `accent` is the main colour, `accent2` the gradient partner.
+ * <html data-theme="parent|driver|admin"> is set by the dashboard layout,
+ * so every bg-accent-*, text-accent-*, ring-accent-* utility follows the signed-in role.
+ */
+@theme inline {
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-accent2-400: var(--accent2-400);
+  --color-accent2-500: var(--accent2-500);
+  --color-accent2-600: var(--accent2-600);
+}
+
+/* Parent (and signed-out pages): indigo → fuchsia */
+:root,
+[data-theme="parent"] {
+  --accent-50: #eef2ff;
+  --accent-100: #e0e7ff;
+  --accent-200: #c7d2fe;
+  --accent-300: #a5b4fc;
+  --accent-400: #818cf8;
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+  --accent-800: #3730a3;
+  --accent-900: #312e81;
+  --accent2-400: #e879f9;
+  --accent2-500: #d946ef;
+  --accent2-600: #c026d3;
+}
+
+/* Driver: orange → amber */
+[data-theme="driver"] {
+  --accent-50: #fff7ed;
+  --accent-100: #ffedd5;
+  --accent-200: #fed7aa;
+  --accent-300: #fdba74;
+  --accent-400: #fb923c;
+  --accent-500: #f97316;
+  --accent-600: #ea580c;
+  --accent-700: #c2410c;
+  --accent-800: #9a3412;
+  --accent-900: #7c2d12;
+  --accent2-400: #fbbf24;
+  --accent2-500: #f59e0b;
+  --accent2-600: #d97706;
+}
+
+/* Admin: teal → sky */
+[data-theme="admin"] {
+  --accent-50: #f0fdfa;
+  --accent-100: #ccfbf1;
+  --accent-200: #99f6e4;
+  --accent-300: #5eead4;
+  --accent-400: #2dd4bf;
+  --accent-500: #14b8a6;
+  --accent-600: #0d9488;
+  --accent-700: #0f766e;
+  --accent-800: #115e59;
+  --accent-900: #134e4a;
+  --accent2-400: #38bdf8;
+  --accent2-500: #0ea5e9;
+  --accent2-600: #0284c7;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  /* Soft tinted wash plus a faint dot grid */
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent-200) 45%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent2-400) 22%, transparent) 0, transparent 35%),
+    radial-gradient(rgb(15 23 42 / 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+/* ---------- 2D scene animations ---------- */
+@keyframes scene-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scene-lane {
+  to { stroke-dashoffset: -48; }
+}
+@keyframes scene-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+@keyframes scene-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes scene-cloud {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(900px); }
+}
+@keyframes scene-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.scene-drift-slow { animation: scene-drift 60s linear infinite; }
+.scene-drift-fast { animation: scene-drift 22s linear infinite; }
+.scene-lane { animation: scene-lane 0.9s linear infinite; }
+.scene-bob { animation: scene-bob 0.6s ease-in-out infinite; }
+.scene-wheel { transform-box: fill-box; transform-origin: center; animation: scene-spin 0.7s linear infinite; }
+.scene-cloud { animation: scene-cloud 38s linear infinite; }
+.scene-ping { transform-box: fill-box; transform-origin: center; animation: scene-ping 1.8s ease-out infinite; }
+.float-y { animation: float-y 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-drift-slow, .scene-drift-fast, .scene-lane, .scene-bob, .scene-wheel,
+  .scene-cloud, .scene-ping, .float-y, .bus-marker--active::after {
+    animation: none !important;
+  }
+}
+
+/* Leaflet custom markers */
+.map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  border: 2px solid white;
+  font-size: 18px;
+}
+
+.bus-marker {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: #f59e0b;
+}
+
+.bus-marker--active::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 3px solid #f59e0b;
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.bus-marker__label {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #0f172a;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.home-marker {
+  width: 32px;
+  height: 32px;
+  background: #4f46e5;
+  font-size: 15px;
+}
+
+.school-marker {
+  width: 34px;
+  height: 34px;
+  background: #059669;
+  font-size: 16px;
+}
+
+.waypoint-marker {
+  width: 14px;
+  height: 14px;
+  background: #0ea5e9;
+  font-size: 0;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
